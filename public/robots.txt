@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /thank-you-book
+Disallow: /voice-control-success
+Disallow: /voice-control-coaching-offer
+Disallow: /voice-control-dashboard
+Disallow: /voice-control-checkout
+Disallow: /voice-free-access
+Disallow: /voice-control-pdf
+Disallow: /voice-audit/thank-you
 
-Sitemap: https://lustrous-arithmetic-06343d.netlify.app/sitemap.xml
+Sitemap: https://www.sevilvelsha.com/sitemap.xml
 

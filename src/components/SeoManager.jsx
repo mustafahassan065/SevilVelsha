@@ -1,11 +1,24 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useLocation } from "react-router";
 import { blogPosts } from "../data/blogPosts";
 
 const SITE_NAME = "Sevil Velsha";
-const SITE_URL = "https://lustrous-arithmetic-06343d.netlify.app";
-const DEFAULT_IMAGE = "https://lustrous-arithmetic-06343d.netlify.app/images/coaching.png";
+const SITE_URL = "https://www.sevilvelsha.com";
+const DEFAULT_IMAGE = `${SITE_URL}/images/og-image.jpg`;
 const TWITTER_HANDLE = "@sevilVelsha";
+const YANDEX_ID = 111528210;
+
+// Funnel / thank-you / private pages: must NOT be indexed by Google
+const NOINDEX_PATHS = [
+  "/thank-you-book",
+  "/voice-control-success",
+  "/voice-control-coaching-offer",
+  "/voice-control-dashboard",
+  "/voice-control-checkout",
+  "/voice-free-access",
+  "/voice-control-pdf",
+  "/voice-audit/thank-you",
+];
 
 function upsertMetaByName(name, content) {
   if (!content) return;
@@ -52,8 +65,10 @@ function upsertJsonLd(payload) {
 
 function SeoManager() {
   const { pathname } = useLocation();
+  const isFirstRender = useRef(true);
 
   const seo = useMemo(() => {
+    const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
     const base = {
       title: `${SITE_NAME} - Voice of Influence`,
       description:
@@ -62,7 +77,8 @@ function SeoManager() {
         "Sevil Velsha, Voice Coach, Public Speaking, Leadership Communication, Executive Coaching, Personal Branding",
       image: DEFAULT_IMAGE,
       type: "website",
-      canonical: `${SITE_URL}${pathname}`,
+      canonical: `${SITE_URL}${cleanPath}`,
+      robots: NOINDEX_PATHS.includes(cleanPath) ? "noindex, nofollow" : "index, follow",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -71,11 +87,9 @@ function SeoManager() {
       },
     };
 
-    if (pathname === "/") {
-      return base;
-    }
+    if (cleanPath === "/") return base;
 
-    if (pathname === "/contact") {
+    if (cleanPath === "/contact") {
       return {
         ...base,
         title: `Contact | ${SITE_NAME}`,
@@ -84,7 +98,7 @@ function SeoManager() {
       };
     }
 
-    if (pathname === "/book-session") {
+    if (cleanPath === "/book-session" || cleanPath === "/booking") {
       return {
         ...base,
         title: `Book Session | ${SITE_NAME}`,
@@ -93,7 +107,7 @@ function SeoManager() {
       };
     }
 
-    if (pathname === "/blogs") {
+    if (cleanPath === "/blogs") {
       return {
         ...base,
         title: `Blogs | ${SITE_NAME}`,
@@ -102,8 +116,8 @@ function SeoManager() {
       };
     }
 
-    if (pathname.startsWith("/blogs/")) {
-      const slug = pathname.replace("/blogs/", "");
+    if (cleanPath.startsWith("/blogs/")) {
+      const slug = cleanPath.replace("/blogs/", "");
       const post = blogPosts.find((item) => item.slug === slug);
       if (!post) return base;
 
@@ -111,7 +125,9 @@ function SeoManager() {
         ...base,
         title: `${post.title} | ${SITE_NAME}`,
         description: post.excerpt,
-        image: post.image || DEFAULT_IMAGE,
+        image: post.image
+          ? (post.image.startsWith("http") ? post.image : `${SITE_URL}${post.image.startsWith("/") ? "" : "/"}${post.image}`)
+          : DEFAULT_IMAGE,
         type: "article",
         jsonLd: {
           "@context": "https://schema.org",
@@ -120,15 +136,9 @@ function SeoManager() {
           description: post.excerpt,
           image: [post.image || DEFAULT_IMAGE],
           datePublished: "2025-11-30",
-          author: {
-            "@type": "Person",
-            name: SITE_NAME,
-          },
-          publisher: {
-            "@type": "Organization",
-            name: SITE_NAME,
-          },
-          mainEntityOfPage: `${SITE_URL}${pathname}`,
+          author: { "@type": "Person", name: SITE_NAME },
+          publisher: { "@type": "Organization", name: SITE_NAME },
+          mainEntityOfPage: `${SITE_URL}${cleanPath}`,
         },
       };
     }
@@ -142,7 +152,7 @@ function SeoManager() {
 
     upsertMetaByName("description", seo.description);
     upsertMetaByName("keywords", seo.keywords);
-    upsertMetaByName("robots", "index, follow");
+    upsertMetaByName("robots", seo.robots);
     upsertMetaByName("author", SITE_NAME);
     upsertMetaByName("creator", SITE_NAME);
     upsertMetaByName("twitter:card", "summary_large_image");
@@ -165,8 +175,23 @@ function SeoManager() {
     upsertJsonLd(seo.jsonLd);
   }, [seo]);
 
+  // SPA page-view tracking (first load is already counted by the init snippets in index.html).
+  // GA4 tracks history changes automatically via Enhanced Measurement.
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const url = window.location.href;
+    if (typeof window.ym === "function") {
+      window.ym(YANDEX_ID, "hit", url, { title: document.title });
+    }
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "PageView");
+    }
+  }, [pathname]);
+
   return null;
 }
 
 export default SeoManager;
-

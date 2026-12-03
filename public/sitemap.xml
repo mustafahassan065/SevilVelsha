@@ -1,21 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lustrous-arithmetic-06343d.netlify.app/</loc>
+    <loc>https://www.sevilvelsha.com/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lustrous-arithmetic-06343d.netlify.app/contact</loc>
+    <loc>https://www.sevilvelsha.com/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lustrous-arithmetic-06343d.netlify.app/booking</loc>
+    <loc>https://www.sevilvelsha.com/blogs</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lustrous-arithmetic-06343d.netlify.app/blogs</loc>
+    <loc>https://www.sevilvelsha.com/booking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lustrous-arithmetic-06343d.netlify.app/blogs/how-sound-shapes-confidence-and-connection</loc>
+    <loc>https://www.sevilvelsha.com/voice-control-course</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lustrous-arithmetic-06343d.netlify.app/blogs/reflections-on-speaking-voice-and-performance</loc>
+    <loc>https://www.sevilvelsha.com/voice-control-book</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.sevilvelsha.com/voice-control-coaching</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sevilvelsha.com/voice-audit</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sevilvelsha.com/free-voice-check</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sevilvelsha.com/speaker</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- TODO: add /blogs/<slug> URLs from src/data/blogPosts.js -->
 </urlset>

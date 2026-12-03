@@ -19,6 +19,12 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.sevilvelsha.com/" />
 
+    <!-- Google Search Console verification (HTML tag method).
+         Only needed if the property is NOT already verified via DNS.
+         Replace CODE with the value Search Console gives you, then uncomment:
+    <meta name="google-site-verification" content="CODE" />
+    -->
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sevil Velsha - Voice of Influence" />
     <meta
@@ -61,48 +67,58 @@
       }
     </script>
 
-    <!-- Meta Pixel -->
+    <!--
+      Tracking: GA4 + Yandex Metrica + Meta Pixel.
+      Tiny queue stubs run immediately (so no event is lost); the heavy
+      third-party scripts are injected after page load / first interaction
+      to keep Performance (TBT/LCP) high.
+    -->
     <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1431242315483736');
-    fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel -->
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1PTWL6QD0E"></script>
-    <script>
+      // --- Google Analytics 4 (G-1PTWL6QD0E) ---
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-1PTWL6QD0E');
-    </script>
-    <!-- End Google Analytics -->
 
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111528210', 'ym');
-        ym(111528210, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+      // --- Yandex Metrica (111528210) ---
+      window.ym = window.ym || function(){(window.ym.a = window.ym.a || []).push(arguments)};
+      window.ym.l = 1 * new Date();
+      ym(111528210, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+
+      // --- Meta Pixel (1431242315483736) ---
+      (function(f){
+        if (f.fbq) return;
+        var n = f.fbq = function(){ n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+        if (!f._fbq) f._fbq = n;
+        n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      })(window);
+      fbq('init', '1431242315483736');
+      fbq('track', 'PageView');
+
+      // --- Deferred loader ---
+      (function(){
+        var loaded = false;
+        function add(src){
+          var s = document.createElement('script');
+          s.async = true; s.src = src;
+          document.head.appendChild(s);
+        }
+        function loadTrackers(){
+          if (loaded) return; loaded = true;
+          add('https://www.googletagmanager.com/gtag/js?id=G-1PTWL6QD0E');
+          add('https://mc.yandex.ru/metrika/tag.js?id=111528210');
+          add('https://connect.facebook.net/en_US/fbevents.js');
+        }
+        ['scroll','click','touchstart','keydown','mousemove'].forEach(function(ev){
+          window.addEventListener(ev, loadTrackers, {once:true, passive:true});
+        });
+        window.addEventListener('load', function(){ setTimeout(loadTrackers, 2500); });
+      })();
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/111528210" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
-
   </head>
   <body>
-    <!-- Meta Pixel noscript fallback -->
-    <noscript><img height="1" width="1" style="display:none"
+    <noscript><img height="1" width="1" style="display:none" alt=""
     src="https://www.facebook.com/tr?id=1431242315483736&ev=PageView&noscript=1"
     /></noscript>
     <div id="root"></div>
