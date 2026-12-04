@@ -15,6 +15,7 @@ import VoiceCoursePage from "./routes/VoiceCoursePage";
 import VoiceBookPage from "./routes/VoiceBookPage";
 import VoiceCoachingPage from "./routes/VoiceCoachingPage";
 import ThankYouBook from "./routes/ThankYouBook";
+import YearEndBundlePage from "./routes/YearEndBundlePage";
 
 // ── Voice Course Funnel Pages ─────────────────────────────────────
 import ThankYouVoicePage from "./routes/voice-course/ThankyouVoicePage";
@@ -80,6 +81,9 @@ function AppContent() {
         <Route path="/voice-control-book"       element={<VoiceBookPage />} />
         <Route path="/voice-control-coaching/*" element={<VoiceCoachingPage />} />
         <Route path="/thank-you-book"           element={<ThankYouBook />} />
+
+        {/* ── Year-End Bundle (50% off) ── */}
+        <Route path="/voice-control-year-end"   element={<YearEndBundlePage />} />
 
         {/* ── Voice Course Funnel ── */}
         <Route path="/voice-control-success"         element={<ThankYouVoicePage />} />
