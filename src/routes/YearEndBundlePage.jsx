@@ -232,8 +232,8 @@ function Hero({ active }) {
           <AudioDemo />
         </div>
 
-        {/* Images: book cover upar, Rina screenshot neeche, koi overlap nahi */}
-        <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:justify-center">
+        {/* Book cover: copy ke saath (row 1, right) */}
+        <div className="flex items-center justify-center lg:col-start-2 lg:row-start-1">
           <img
             src={BOOK_IMG}
             alt="Voice Control book cover"
@@ -241,10 +241,14 @@ function Hero({ active }) {
             loading="eager"
             draggable="false"
           />
+        </div>
+
+        {/* Rina image: audio card ke bilkul barabar height (row 2, right) */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[#ebe0c8] bg-white shadow-[0_22px_48px_rgba(60,40,10,0.22)] lg:col-start-2 lg:row-start-2 lg:mt-8 lg:aspect-auto">
           <img
             src={RINA_IMG}
             alt="Rina Pro AI Voice Coach"
-            className="w-full rounded-3xl border border-[#ebe0c8] bg-white shadow-[0_22px_48px_rgba(60,40,10,0.22)]"
+            className="absolute inset-0 h-full w-full object-cover object-[65%_50%]"
             loading="lazy"
             draggable="false"
           />
