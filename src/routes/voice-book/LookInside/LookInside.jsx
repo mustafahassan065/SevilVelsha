@@ -10,8 +10,8 @@ import styles from "./LookInside.module.css";
 const BUY_URL = "https://buy.stripe.com/9B67sK95d23n7HM0gogIo04";
 const COVER_IMG = "/images/pages/book-cover.png";
 
-const BEFORE_AUDIO_SRC = "/audios/audioafter.mp3";
-const AFTER_AUDIO_SRC = "/audios/audiobefore.mp3";
+const BEFORE_AUDIO_SRC = "/audios/Before.mp3";
+const AFTER_AUDIO_SRC = "/audios/After.mp3";
 const SAME_WORDS = true;
 
 const bookPages = [
