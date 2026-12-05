@@ -7,9 +7,9 @@ const BUNDLE_URL = "https://buy.stripe.com/REPLACE_WITH_49_BUNDLE_LINK"; // dono
 const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; // existing free preview
 const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 
-const BOOK_IMG = "/images/voice-control-book.png"; // book cover
-const RINA_IMG = "/images/rina-screenshot.png"; // real Rina screenshot
-const AUTHOR_IMG = "/images/sevil-velsha.png"; // author photo
+const BOOK_IMG = "/images/pages/book-cover.png"; // book cover
+const RINA_IMG = "/images/Reha.jpeg"; // real Rina screenshot
+const AUTHOR_IMG = "/images/herogirl.png"; // author photo
 const AUDIO_SRC = "/audio/rina-before-after.mp3"; // finished 15-second clip
 
 // Offer 31 Dec 2026, 11:59 PM Pacific tak. Midnight PT = 1 Jan 2027, 08:00 UTC (PST)
