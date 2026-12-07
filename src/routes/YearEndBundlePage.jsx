@@ -10,13 +10,8 @@ const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
 const AUDIO_SRC = "/audio/rina-before-after.mp3"; // finished 15-second clip
 
-/*
-  Hero ki bundle image (laptop + phone + book).
-  Abhi neeche <BundleVisual /> SVG se bana hua hai.
-  Agar aap apni cropped PNG use karna chahein to path yahan daal dein,
-  e.g. "/images/pages/bundle.png". Khali ("") rakhenge to SVG dikhega.
-*/
-const BUNDLE_IMG = "";
+const BUNDLE_IMG = "/images/pages/bundle.png"; // hero: laptop + phone + book (3D)
+const FINAL_IMG = "/images/pages/final-offer.jpg"; // last section: left side desk photo
 
 // Offer 31 Dec 2026, 11:59 PM Pacific tak. Midnight PT = 1 Jan 2027, 08:00 UTC (PST)
 const OFFER_END_UTC = Date.parse("2027-01-01T08:00:00Z");
@@ -84,149 +79,17 @@ function Price({ center = false, large = false }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Bundle visual: laptop + phone + gold book (pure SVG, responsive)   */
+/*  Bundle visual (3D image: laptop + phone + gold book)               */
 /* ------------------------------------------------------------------ */
-function bars(count, x0, x1, cy, maxH, seed = 1) {
-  const step = (x1 - x0) / (count - 1);
-  return Array.from({ length: count }, (_, i) => {
-    const env = Math.sin((Math.PI * i) / (count - 1));
-    const wob = 0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 * seed) * Math.cos(i * 0.55 + seed));
-    const h = Math.max(2, maxH * env * wob);
-    return { x: x0 + i * step, y1: cy - h / 2, y2: cy + h / 2 };
-  });
-}
-
 function BundleVisual() {
-  if (BUNDLE_IMG) {
-    return (
-      <img
-        src={BUNDLE_IMG}
-        alt="Voice Control book, video course and Rina Pro AI Voice Coach"
-        className="mx-auto h-auto w-full max-w-[720px]"
-        loading="eager"
-        draggable="false"
-      />
-    );
-  }
-
-  const bookWave = bars(46, 506, 648, 190, 56, 1.3);
-  const phoneWave = bars(22, 362, 442, 268, 40, 0.9);
-
   return (
-    <svg
-      viewBox="0 0 760 500"
-      className="mx-auto h-auto w-full max-w-[720px]"
-      role="img"
-      aria-label="Voice Control book, video course on a laptop, and Rina Pro AI Voice Coach on a phone"
-    >
-      <defs>
-        <linearGradient id="bvGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f4d676" />
-          <stop offset="0.5" stopColor="#dcae46" />
-          <stop offset="1" stopColor="#a8761f" />
-        </linearGradient>
-        <linearGradient id="bvSpine" x1="0" x2="1">
-          <stop offset="0" stopColor="#7d5513" />
-          <stop offset="1" stopColor="#cf9d33" />
-        </linearGradient>
-        <linearGradient id="bvPages" x1="0" x2="1">
-          <stop offset="0" stopColor="#efe4c8" />
-          <stop offset="1" stopColor="#b3a280" />
-        </linearGradient>
-        <linearGradient id="bvScreen" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#21180a" />
-          <stop offset="1" stopColor="#070605" />
-        </linearGradient>
-        <linearGradient id="bvMetal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c9c4ba" />
-          <stop offset="1" stopColor="#6d695f" />
-        </linearGradient>
-        <radialGradient id="bvGlow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#d9a93f" stopOpacity="0.38" />
-          <stop offset="1" stopColor="#d9a93f" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {/* floor glow */}
-      <ellipse cx="380" cy="448" rx="370" ry="34" fill="url(#bvGlow)" />
-
-      {/* ---------- Laptop ---------- */}
-      <g>
-        <rect x="30" y="170" width="330" height="215" rx="12" fill="#151310" stroke="#4a4234" strokeWidth="2" />
-        <rect x="44" y="184" width="302" height="187" rx="3" fill="url(#bvScreen)" />
-        <text x="195" y="248" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="27" fill="#e9bd55">
-          Voice Control
-        </text>
-        <text x="195" y="274" textAnchor="middle" fontFamily="Georgia, serif" fontSize="11" letterSpacing="3.5" fill="#d9c48a">
-          VIDEO COURSE
-        </text>
-        <circle cx="195" cy="312" r="19" fill="none" stroke="#e9bd55" strokeWidth="2" />
-        <path d="M189 303 L205 312 L189 321 Z" fill="#e9bd55" />
-        <path
-          d="M52 345 C100 318 140 360 195 338 C250 316 290 352 340 326"
-          fill="none"
-          stroke="#d9a93f"
-          strokeWidth="2"
-          opacity="0.75"
-        />
-        <path d="M10 385 L380 385 L364 410 Q190 420 26 410 Z" fill="url(#bvMetal)" />
-        <rect x="165" y="385" width="60" height="5" rx="2.5" fill="#55514a" />
-      </g>
-
-      {/* ---------- Phone ---------- */}
-      <g>
-        <rect x="338" y="118" width="128" height="316" rx="24" fill="#0c0b09" stroke="#c9972f" strokeWidth="2.5" />
-        <rect x="381" y="130" width="42" height="9" rx="4.5" fill="#000" />
-        <text x="402" y="192" textAnchor="middle" fontFamily="Georgia, serif" fontSize="17" fill="#e9bd55">
-          Rina Pro
-        </text>
-        <text x="402" y="208" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="9.5" fill="#cdbb85">
-          AI Voice Coach
-        </text>
-        {phoneWave.map((b, i) => (
-          <line key={i} x1={b.x} x2={b.x} y1={b.y1} y2={b.y2} stroke="#e0b24a" strokeWidth="2" strokeLinecap="round" />
-        ))}
-        <circle cx="402" cy="348" r="21" fill="none" stroke="#e9bd55" strokeWidth="2" />
-        <rect x="397" y="336" width="10" height="17" rx="5" fill="none" stroke="#e9bd55" strokeWidth="2" />
-        <path d="M392 347 Q392 360 402 360 Q412 360 412 347 M402 360 V365" fill="none" stroke="#e9bd55" strokeWidth="2" strokeLinecap="round" />
-      </g>
-
-      {/* ---------- Book ---------- */}
-      <g>
-        {/* page edge */}
-        <path d="M668 60 L694 52 L694 436 L668 444 Z" fill="url(#bvPages)" />
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
-          <line key={n} x1="672" x2="693" y1={70 + n * 29} y2={64 + n * 29} stroke="#8d7f5f" strokeWidth="0.6" opacity="0.6" />
-        ))}
-        {/* spine */}
-        <rect x="474" y="54" width="14" height="392" rx="2" fill="url(#bvSpine)" />
-        {/* cover */}
-        <rect x="488" y="48" width="180" height="396" rx="3" fill="url(#bvGold)" />
-        <rect x="488" y="48" width="180" height="396" rx="3" fill="none" stroke="#f7e3a0" strokeWidth="1" opacity="0.5" />
-        <text x="578" y="104" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="bold" fontSize="21" fill="#2a1c06">
-          Sevil Velsha
-        </text>
-        <text x="578" y="124" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="9.5" fill="#3b2a0b">
-          Voice Researcher &amp; Coach
-        </text>
-        {bookWave.map((b, i) => (
-          <line key={i} x1={b.x} x2={b.x} y1={b.y1} y2={b.y2} stroke="#fbe9ae" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
-        ))}
-        <text x="578" y="268" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="bold" fontSize="42" fill="#24180a">
-          VOICE
-        </text>
-        <text x="578" y="310" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="bold" fontSize="31" fill="#24180a">
-          CONTROL
-        </text>
-        <line x1="528" x2="628" y1="330" y2="330" stroke="#3b2a0b" strokeWidth="1.4" />
-        <text x="578" y="378" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="13" fill="#2f2108">
-          Speak with Confidence,
-        </text>
-        <text x="578" y="397" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="13" fill="#2f2108">
-          Influence, and Authority
-        </text>
-      </g>
-    </svg>
+    <img
+      src={BUNDLE_IMG}
+      alt="Voice Control book, video course on a laptop, and Rina Pro AI Voice Coach on a phone"
+      className="mx-auto h-auto w-full max-w-[720px] [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)]"
+      loading="eager"
+      draggable="false"
+    />
   );
 }
 
@@ -382,7 +245,7 @@ function AudioDemo() {
 /* ------------------------------------------------------------------ */
 function Hero({ active }) {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-5 pb-20 pt-32 sm:px-8 sm:pb-24 lg:pb-28 lg:pt-44">
+    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-5 pb-24 pt-32 sm:px-8 sm:pb-32 lg:pb-40 lg:pt-44">
       <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-14 lg:grid-cols-[1fr_1.15fr]">
         {/* Copy */}
         <div className="text-center lg:text-left">
@@ -442,7 +305,7 @@ function Hero({ active }) {
 
 function AudioSection() {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+    <section className="px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <AudioDemo />
     </section>
   );
@@ -468,7 +331,7 @@ const rows = [
 
 function WhatYouGet() {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+    <section className="px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <div className="mx-auto max-w-5xl">
         <h2 className={`${serif} pb-1 text-center text-4xl font-bold sm:text-5xl ${goldText}`}>What you get</h2>
 
@@ -516,7 +379,7 @@ const useCases = [
 
 function UseIt() {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+    <section className="px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <div className="mx-auto max-w-6xl">
         <h2 className={`${serif} pb-1 text-center text-4xl font-bold sm:text-5xl ${goldText}`}>
           Use it the next time you speak
@@ -548,7 +411,7 @@ const fadeMask =
 
 function About() {
   return (
-    <section className="overflow-hidden px-5 pt-20 sm:px-8 sm:pt-24 lg:pt-28">
+    <section className="overflow-hidden px-5 pt-24 sm:px-8 sm:pt-32 lg:pt-40">
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.1fr] md:gap-24">
         <img
           src={AUTHOR_IMG}
@@ -573,31 +436,45 @@ function About() {
 
 function FinalCTA({ active }) {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-3xl text-center">
-        <h2 className={`${serif} pb-1 text-4xl font-bold leading-[1.2] sm:text-5xl ${goldText}`}>
-          Start with one sentence you want to deliver better.
-        </h2>
-        <p className={`mx-auto mt-8 max-w-lg text-[18px] leading-[1.85] ${bodyText}`}>
-          Get the Voice Control book, all nine video lessons, and one month of Rina Pro.
-        </p>
-
-        <div className="mt-12">
-          <Price center large />
+    <section className="overflow-hidden">
+      <div className="mx-auto grid max-w-[1400px] items-center md:grid-cols-[1.05fr_1fr]">
+        {/* Left: desk photo, fades into the black on the right (and bottom on mobile) */}
+        <div className="relative">
+          <img
+            src={FINAL_IMG}
+            alt="Voice Control book, video lesson on a laptop and Rina Pro on a phone, with a notebook reading I speak with clarity and confidence"
+            className="block h-auto w-full object-cover [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] md:h-full md:min-h-[760px] md:[mask-image:linear-gradient(to_right,#000_72%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,#000_72%,transparent_100%)]"
+            loading="lazy"
+            draggable="false"
+          />
         </div>
 
-        {active ? (
-          <>
-            <div className="mt-12">
-              <a href={BUNDLE_URL} className={`${goldBtn} w-full sm:w-auto sm:px-14 sm:text-xl`}>
-                Get the Year-End Bundle — $49
-              </a>
-            </div>
-            <Deadline className="mt-6" />
-          </>
-        ) : (
-          <p className={`${serif} mt-12 text-2xl font-bold text-[#f0d284]`}>The year-end offer has ended.</p>
-        )}
+        {/* Right: copy */}
+        <div className="px-5 pb-24 text-center sm:px-8 md:py-32 md:pl-4 md:pr-12 lg:pr-20">
+          <h2 className={`${serif} pb-1 text-4xl font-bold leading-[1.2] sm:text-5xl ${goldText}`}>
+            Start with one sentence you want to deliver better.
+          </h2>
+          <p className={`${serif} mx-auto mt-8 max-w-lg text-[19px] leading-[1.85] ${bodyText}`}>
+            Get the Voice Control book, all nine video lessons, and one month of Rina Pro.
+          </p>
+
+          <div className="mt-12">
+            <Price center large />
+          </div>
+
+          {active ? (
+            <>
+              <div className="mt-12">
+                <a href={BUNDLE_URL} className={`${goldBtn} w-full sm:w-auto sm:px-14 sm:text-xl`}>
+                  Get the Year-End Bundle — $49
+                </a>
+              </div>
+              <Deadline className="mt-6" />
+            </>
+          ) : (
+            <p className={`${serif} mt-12 text-2xl font-bold text-[#f0d284]`}>The year-end offer has ended.</p>
+          )}
+        </div>
       </div>
     </section>
   );
