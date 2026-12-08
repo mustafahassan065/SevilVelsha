@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from "react";
+import YearEndNav from "./YearEndNav";
+import YearEndFooter from "./YearEndFooter";
 
 /* ------------------------------------------------------------------ */
 /*  CONFIG: yahan sirf paths / links change karne hain                 */
 /* ------------------------------------------------------------------ */
-const BUNDLE_URL = "https://buy.stripe.com/REPLACE_WITH_49_BUNDLE_LINK"; // dono gold buttons isi par jayenge
+const BUNDLE_URL = "https://buy.stripe.com/test_cNi8wO0yH23n7HMbZ6gIo07"; // dono gold buttons isi par jayenge
 const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; // existing free preview
 const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
 const AUDIO_SRC = "/audio/rina-before-after.mp3"; // finished 15-second clip
 
-const BUNDLE_IMG = "/images/pages/bundle.png"; // hero: laptop + phone + book (3D)
+const BUNDLE_IMG = "/images/pages/bundle2.png"; // hero: laptop + phone + book (3D)
 const FINAL_IMG = "/images/pages/final-offer.jpg"; // last section: left side desk photo
 
 // Offer 31 Dec 2026, 11:59 PM Pacific tak. Midnight PT = 1 Jan 2027, 08:00 UTC (PST)
@@ -245,7 +247,7 @@ function AudioDemo() {
 /* ------------------------------------------------------------------ */
 function Hero({ active }) {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-5 pb-24 pt-32 sm:px-8 sm:pb-32 lg:pb-40 lg:pt-44">
+    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-5 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:pb-40 lg:pt-28">
       <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-14 lg:grid-cols-[1fr_1.15fr]">
         {/* Copy */}
         <div className="text-center lg:text-left">
@@ -436,7 +438,7 @@ function About() {
 
 function FinalCTA({ active }) {
   return (
-    <section className="overflow-hidden">
+    <section className="overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="mx-auto grid max-w-[1400px] items-center md:grid-cols-[1.05fr_1fr]">
         {/* Left: desk photo, fades into the black on the right (and bottom on mobile) */}
         <div className="relative">
@@ -486,18 +488,22 @@ function FinalCTA({ active }) {
 export default function YearEndBundlePage() {
   const active = useOfferActive();
   return (
-    <main className="overflow-x-hidden bg-[#0a0807] font-sans text-[#cfc6b0] antialiased">
-      <Hero active={active} />
-      <Divider />
-      <AudioSection />
-      <Divider />
-      <WhatYouGet />
-      <Divider />
-      <UseIt />
-      <Divider />
-      <About />
-      <Divider />
-      <FinalCTA active={active} />
-    </main>
+    <div className="overflow-x-hidden bg-[#0a0807]">
+      <YearEndNav />
+      <main className="font-sans text-[#cfc6b0] antialiased">
+        <Hero active={active} />
+        <Divider />
+        <AudioSection />
+        <Divider />
+        <WhatYouGet />
+        <Divider />
+        <UseIt />
+        <Divider />
+        <About />
+        <Divider />
+        <FinalCTA active={active} />
+      </main>
+      <YearEndFooter />
+    </div>
   );
 }
