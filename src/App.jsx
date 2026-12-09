@@ -45,6 +45,9 @@ function AppContent() {
   // Home_New — apna khud ka nav/footer hai, global hide karo
   const isHomeNew = location.pathname === "/speaker";
 
+  // Year-End Bundle page — apna khud ka nav/footer hai, global hide karo
+  const isYearEndPage = location.pathname === "/voice-control-year-end";
+
   const isFunnelPage = [
     '/voice-control-checkout',
     '/voice-control-success',
@@ -52,13 +55,13 @@ function AppContent() {
     '/voice-control-dashboard',
   ].includes(location.pathname);
 
-  const hideGlobalHeader = isCoachingPage || isCoursePage || isFunnelPage || isVoiceAuditPage || isHomeNew;
+  const hideGlobalHeader = isCoachingPage || isCoursePage || isFunnelPage || isVoiceAuditPage || isHomeNew || isYearEndPage;
 
   const Header = hideGlobalHeader
     ? null
     : (isVoiceControlPage ? VoiceNav : Nav);
 
-  const hideGlobalFooter = isFunnelPage || isVoiceAuditPage || isHomeNew;
+  const hideGlobalFooter = isFunnelPage || isVoiceAuditPage || isHomeNew || isYearEndPage;
 
   const FooterComponent = hideGlobalFooter
     ? null

@@ -12,7 +12,7 @@ const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
 const AUDIO_SRC = "/audio/rina-before-after.mp3"; // finished 15-second clip
 
-const BUNDLE_IMG = "/images/pages/bundle2.png"; // hero: laptop + phone + book (3D)
+const BUNDLE_IMG = "/images/pages/bundle3.png"; // hero: laptop + phone + book (3D)
 const FINAL_IMG = "/images/pages/final-offer.jpg"; // last section: left side desk photo
 
 // Offer 31 Dec 2026, 11:59 PM Pacific tak. Midnight PT = 1 Jan 2027, 08:00 UTC (PST)
@@ -413,16 +413,19 @@ const fadeMask =
 
 function About() {
   return (
-    <section className="overflow-hidden px-5 pt-24 sm:px-8 sm:pt-32 lg:pt-40">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.1fr] md:gap-24">
-        <img
-          src={AUTHOR_IMG}
-          alt="Sevil Velsha, English intonation researcher and author"
-          className={`mx-auto block h-auto w-full max-w-md md:max-w-none ${fadeMask}`}
-          loading="lazy"
-          draggable="false"
-        />
-        <div className="pb-20 text-center md:pb-0 md:text-left">
+    <section className="overflow-hidden px-5 pb-[76px] pt-28 sm:px-8 sm:pt-36 lg:pt-48">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1fr_1.1fr] md:gap-24">
+        {/* Photo: ~1cm lamba (scaleY, top se) + neeche ~2cm khali jagah (section pb-[76px]) */}
+        <div className="pb-[38px]">
+          <img
+            src={AUTHOR_IMG}
+            alt="Sevil Velsha, English intonation researcher and author"
+            className={`mx-auto block h-auto w-full max-w-md origin-top scale-y-[1.06] md:max-w-none ${fadeMask}`}
+            loading="lazy"
+            draggable="false"
+          />
+        </div>
+        <div className="pb-8 text-center md:pb-0 md:text-left">
           <h2 className={`${serif} pb-1 text-4xl font-bold sm:text-5xl ${goldText}`}>About Sevil Velsha</h2>
           <p className={`${serif} mt-8 text-[18px] italic leading-[1.95] sm:text-[19px] ${bodyText}`}>
             Sevil Velsha is an English intonation researcher and the author of{" "}
