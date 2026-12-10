@@ -16,6 +16,7 @@ import VoiceBookPage from "./routes/VoiceBookPage";
 import VoiceCoachingPage from "./routes/VoiceCoachingPage";
 import ThankYouBook from "./routes/ThankYouBook";
 import YearEndBundlePage from "./routes/YearEndBundlePage";
+import AccessBundlePage from "./routes/AccessBundlePage";
 
 // ── Voice Course Funnel Pages ─────────────────────────────────────
 import ThankYouVoicePage from "./routes/voice-course/ThankyouVoicePage";
@@ -46,7 +47,10 @@ function AppContent() {
   const isHomeNew = location.pathname === "/speaker";
 
   // Year-End Bundle page — apna khud ka nav/footer hai, global hide karo
-  const isYearEndPage = location.pathname === "/voice-control-year-end";
+  // (Access Your Bundle page bhi apna nav/footer use karta hai)
+  const isYearEndPage =
+    location.pathname === "/voice-control-year-end" ||
+    location.pathname === "/voice-control-bundle-access";
 
   const isFunnelPage = [
     '/voice-control-checkout',
@@ -87,6 +91,7 @@ function AppContent() {
 
         {/* ── Year-End Bundle (50% off) ── */}
         <Route path="/voice-control-year-end"   element={<YearEndBundlePage />} />
+        <Route path="/voice-control-bundle-access" element={<AccessBundlePage />} />
 
         {/* ── Voice Course Funnel ── */}
         <Route path="/voice-control-success"         element={<ThankYouVoicePage />} />

@@ -10,7 +10,9 @@ const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; // existing
 const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
-const AUDIO_SRC = "/audio/rina-before-after.mp3"; // finished 15-second clip
+// Do alag audios (placeholders: apni files in paths par rakh dein ya paths badal dein)
+const BEFORE_AUDIO_SRC = "/audio/rina-before.mp3"; // "Before" wali audio
+const AFTER_AUDIO_SRC = "/audio/rina-after.mp3"; // "After" wali audio
 
 const BUNDLE_IMG = "/images/pages/bundle3.png"; // hero: laptop + phone + book (3D)
 const FINAL_IMG = "/images/pages/final-offer.jpg"; // last section: left side desk photo
@@ -135,21 +137,97 @@ function Wave({ data, progress, tone }) {
 }
 
 function AudioDemo() {
-  const ref = useRef(null);
+  const beforeRef = useRef(null);
+  const afterRef = useRef(null);
+  const chainRef = useRef(false); // center button: Before ke baad After khud chale
+  const [active, setActive] = useState("before"); // slider kis track ka hai
   const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [times, setTimes] = useState({ before: 0, after: 0 });
+  const [durations, setDurations] = useState({ before: 0, after: 0 });
+  const [showTranscript, setShowTranscript] = useState(false);
 
-  const toggle = () => {
-    const a = ref.current;
-    if (!a) return;
-    if (a.paused) a.play();
-    else a.pause();
+  const refs = { before: beforeRef, after: afterRef };
+  const other = (name) => (name === "before" ? "after" : "before");
+
+  const setTime = (name, v) => setTimes((t) => ({ ...t, [name]: v }));
+  const setDuration = (name, v) => setDurations((d) => ({ ...d, [name]: isFinite(v) ? v : 0 }));
+
+  const stopOther = (name) => {
+    const o = refs[other(name)].current;
+    if (o) {
+      o.pause();
+      o.currentTime = 0;
+    }
+    setTime(other(name), 0);
   };
 
-  const p = duration ? time / duration : 0;
-  const beforeP = Math.min(1, p * 2);
-  const afterP = Math.max(0, p * 2 - 1);
+  const startTrack = (name, { chain = false, restart = false } = {}) => {
+    const el = refs[name].current;
+    if (!el) return;
+    chainRef.current = chain;
+    stopOther(name);
+    if (restart || el.ended) el.currentTime = 0;
+    setActive(name);
+    const p = el.play();
+    if (p && p.catch) p.catch(() => setPlaying(false)); // file na mile / autoplay block
+  };
+
+  // Before ya After block par click
+  const toggleTrack = (name) => {
+    const el = refs[name].current;
+    if (!el) return;
+    if (active === name && playing) {
+      el.pause();
+      return;
+    }
+    startTrack(name, { chain: false });
+  };
+
+  // Beech wala button: chal raha ho to pause, warna Before -> After
+  const toggleMain = () => {
+    const el = refs[active].current;
+    if (playing) {
+      if (el) el.pause();
+      return;
+    }
+    if (el && el.currentTime > 0 && !el.ended) {
+      startTrack(active, { chain: chainRef.current });
+    } else {
+      startTrack("before", { chain: true, restart: true });
+    }
+  };
+
+  const handleEnded = (name) => {
+    setPlaying(false);
+    if (name === "before" && chainRef.current) {
+      startTrack("after", { chain: false, restart: true });
+    } else {
+      chainRef.current = false;
+    }
+  };
+
+  const trackProps = (name) => ({
+    ref: refs[name],
+    src: name === "before" ? BEFORE_AUDIO_SRC : AFTER_AUDIO_SRC,
+    preload: "metadata",
+    onLoadedMetadata: (e) => setDuration(name, e.currentTarget.duration),
+    onTimeUpdate: (e) => setTime(name, e.currentTarget.currentTime),
+    onPlay: () => {
+      setActive(name);
+      setPlaying(true);
+    },
+    onPause: () => {
+      if (active === name) setPlaying(false);
+    },
+    onEnded: () => handleEnded(name),
+  });
+
+  const prog = (name) => (durations[name] ? times[name] / durations[name] : 0);
+  const beforeOn = active === "before" && playing;
+  const afterOn = active === "after" && playing;
+
+  const blockBase =
+    "group flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f3d98b]";
 
   return (
     <div className="mx-auto max-w-6xl text-center">
@@ -161,28 +239,30 @@ function AudioDemo() {
         recommendation a clearer finish.
       </p>
 
-      <audio
-        ref={ref}
-        src={AUDIO_SRC}
-        preload="metadata"
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-      />
+      <audio {...trackProps("before")} />
+      <audio {...trackProps("after")} />
 
       {/* Before ▸ Play ◂ After */}
       <div className="mt-14 flex flex-col items-center gap-8 md:flex-row md:gap-6">
-        <div className="order-2 flex w-full items-center gap-4 md:order-1 md:flex-1">
+        <button
+          type="button"
+          onClick={() => toggleTrack("before")}
+          aria-label={beforeOn ? "Pause the Before audio" : "Play the Before audio"}
+          aria-pressed={beforeOn}
+          className={`${blockBase} order-2 md:order-1 md:flex-1 ${
+            beforeOn
+              ? "border-[#d8d2c2]/70 bg-[#d8d2c2]/10"
+              : "border-transparent hover:border-[#a67c2a]/50 hover:bg-[#d9a93f]/5"
+          }`}
+        >
           <span className={`${serif} text-xl italic text-[#d8d2c2]`}>Before</span>
-          <Wave data={BEFORE_BARS} progress={beforeP} tone="gray" />
-        </div>
+          <Wave data={BEFORE_BARS} progress={prog("before")} tone="gray" />
+        </button>
 
         <button
           type="button"
-          onClick={toggle}
-          aria-label={playing ? "Pause audio demo" : "Play audio demo"}
+          onClick={toggleMain}
+          aria-label={playing ? "Pause audio demo" : "Play before and after demo"}
           className="order-1 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-[#d9a93f] bg-[#0a0807] text-[#f3cd6a] shadow-[0_0_28px_rgba(217,169,63,0.35)] transition hover:bg-[#d9a93f]/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f3d98b] md:order-2"
         >
           {playing ? (
@@ -197,47 +277,85 @@ function AudioDemo() {
           )}
         </button>
 
-        <div className="order-3 flex w-full items-center gap-4 md:flex-1">
-          <Wave data={AFTER_BARS} progress={afterP} tone="gold" />
+        <button
+          type="button"
+          onClick={() => toggleTrack("after")}
+          aria-label={afterOn ? "Pause the After audio" : "Play the After audio"}
+          aria-pressed={afterOn}
+          className={`${blockBase} order-3 md:flex-1 ${
+            afterOn
+              ? "border-[#f3cd6a]/70 bg-[#d9a93f]/10"
+              : "border-transparent hover:border-[#a67c2a]/50 hover:bg-[#d9a93f]/5"
+          }`}
+        >
+          <Wave data={AFTER_BARS} progress={prog("after")} tone="gold" />
           <span className={`${serif} text-xl italic text-[#f0d284]`}>After</span>
-        </div>
+        </button>
       </div>
 
-      {/* Progress */}
+      {/* Progress (jo track active hai uska) */}
       <div className="mx-auto mt-10 max-w-xl">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#d9a93f]">
+          {active === "before" ? "Before" : "After"}
+        </p>
         <input
           type="range"
           min={0}
-          max={duration || 0}
+          max={durations[active] || 0}
           step="0.01"
-          value={time}
+          value={times[active]}
           onChange={(e) => {
             const v = Number(e.target.value);
-            if (ref.current) ref.current.currentTime = v;
-            setTime(v);
+            const el = refs[active].current;
+            if (el) el.currentTime = v;
+            setTime(active, v);
           }}
-          aria-label="Audio progress"
+          aria-label={`${active === "before" ? "Before" : "After"} audio progress`}
           className="h-2 w-full cursor-pointer accent-[#d9a93f]"
         />
         <div className="mt-3 flex justify-between text-sm tabular-nums text-[#bdb299]">
-          <span>{fmt(time)}</span>
-          <span>{fmt(duration)}</span>
+          <span>{fmt(times[active])}</span>
+          <span>{fmt(durations[active])}</span>
         </div>
       </div>
 
       <p className={`${serif} mt-6 text-[15px] italic text-[#bdb299]`}>Just press play. No microphone needed.</p>
 
-      <details className="mx-auto mt-8 max-w-2xl border-t border-[#a67c2a]/40 pt-6 text-left">
-        <summary className="cursor-pointer text-center text-[15px] font-semibold text-[#f0d284]">Read the transcript</summary>
-        <ul className="mt-6 space-y-4">
-          {TRANSCRIPT.map((l) => (
-            <li key={l.who} className={`text-[16px] leading-[1.8] ${bodyText}`}>
-              <span className="mr-3 text-xs font-bold uppercase tracking-wider text-[#d9a93f]">{l.who}</span>
-              {l.text}
-            </li>
-          ))}
-        </ul>
-      </details>
+      {/* Transcript toggle */}
+      <div className="mx-auto mt-8 max-w-2xl border-t border-[#a67c2a]/40 pt-6 text-left">
+        <button
+          type="button"
+          onClick={() => setShowTranscript((v) => !v)}
+          aria-expanded={showTranscript}
+          aria-controls="audio-transcript"
+          className="mx-auto flex items-center gap-2 text-[15px] font-semibold text-[#f0d284] transition hover:text-[#f3cd6a] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f3d98b]"
+        >
+          {showTranscript ? "Hide the transcript" : "Read the transcript"}
+          <svg
+            viewBox="0 0 24 24"
+            className={`h-4 w-4 transition-transform duration-200 ${showTranscript ? "rotate-180" : ""}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        {showTranscript && (
+          <ul id="audio-transcript" className="mt-6 space-y-4">
+            {TRANSCRIPT.map((l) => (
+              <li key={l.who} className={`text-[16px] leading-[1.8] ${bodyText}`}>
+                <span className="mr-3 text-xs font-bold uppercase tracking-wider text-[#d9a93f]">{l.who}</span>
+                {l.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
@@ -274,7 +392,7 @@ function Hero({ active }) {
           </div>
 
           {active ? (
-            <div className="mt-10 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+            <div className="mt-10 flex flex-col items-stretch gap-5 sm:flex-row sm:gap-6 lg:gap-8 sm:flex-wrap sm:justify-center lg:justify-start">
               <a href={BUNDLE_URL} className={goldBtn}>
                 Get the Year-End Bundle — $49
               </a>
@@ -283,7 +401,7 @@ function Hero({ active }) {
               </a>
             </div>
           ) : (
-            <div className="mt-10 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+            <div className="mt-10 flex flex-col items-stretch gap-5 sm:flex-row sm:gap-6 lg:gap-8 sm:flex-wrap sm:justify-center lg:justify-start">
               <p className={`${serif} rounded-md border border-[#a67c2a]/60 bg-[#d9a93f]/10 px-8 py-4 text-center text-lg font-bold text-[#f0d284]`}>
                 The year-end offer has ended.
               </p>
