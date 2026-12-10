@@ -11,8 +11,8 @@ const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
 // Do alag audios (placeholders: apni files in paths par rakh dein ya paths badal dein)
-const BEFORE_AUDIO_SRC = "/audio/rina-before.mp3"; // "Before" wali audio
-const AFTER_AUDIO_SRC = "/audio/rina-after.mp3"; // "After" wali audio
+const BEFORE_AUDIO_SRC = "/audios/Before.mp3"; // "Before" wali audio
+const AFTER_AUDIO_SRC = "/audios/After.mp3"; // "After" wali audio
 
 const BUNDLE_IMG = "/images/pages/bundle3.png"; // hero: laptop + phone + book (3D)
 const FINAL_IMG = "/images/pages/final-offer.jpg"; // last section: left side desk photo
