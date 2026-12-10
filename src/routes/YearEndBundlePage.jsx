@@ -7,6 +7,9 @@ import YearEndFooter from "./YearEndFooter";
 /* ------------------------------------------------------------------ */
 const BUNDLE_URL = "https://buy.stripe.com/test_cNi8wO0yH23n7HMbZ6gIo07"; // dono gold buttons isi par jayenge
 const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; // existing free preview
+// Yandex Metrica: is page ka alag counter. Metrica se counter ID (sirf number) yahan paste karein.
+// Khali / "REPLACE_WITH_COUNTER_ID" rahega to tracking load hi nahi hogi.
+const YANDEX_METRICA_ID = "114986947";
 const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
 
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
@@ -22,9 +25,9 @@ const OFFER_END_UTC = Date.parse("2027-01-01T08:00:00Z");
 
 // Transcript ko apni final audio ke mutabiq update karna
 const TRANSCRIPT = [
-  { who: "Before", text: "“Here’s what I recommend.”" },
-  { who: "Rina feedback", text: "Short excerpt of Rina’s actual feedback goes here." },
-  { who: "After", text: "“Here’s what I recommend.”" },
+  { who: "Before", text: "“I have an idea to get back as on check.”" },
+  { who: "Rina feedback", text: "Rina AI has brought calmness and composure to the voice." },
+  { who: "After", text: "“I have an idea to get back as on check”" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -43,6 +46,54 @@ const outlineBtn =
   "inline-flex items-center justify-center whitespace-nowrap rounded-md border border-[#c9972f] bg-transparent px-9 py-[15px] text-center text-[18px] font-semibold text-[#f0d284] transition hover:bg-[#c9972f]/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f3d98b]";
 
 const bodyText = "text-[#cfc6b0]";
+
+/* ------------------------------------------------------------------ */
+/*  Yandex Metrica (sirf is page par load hota hai)                    */
+/* ------------------------------------------------------------------ */
+const ymId = () => Number(YANDEX_METRICA_ID) || 0;
+
+function useYandexMetrica() {
+  useEffect(() => {
+    const id = ymId();
+    if (!id || typeof window === "undefined") return;
+    window.__ymInited = window.__ymInited || {};
+    if (window.__ymInited[id]) return; // StrictMode / dobara mount par double init nahi
+
+    if (!window.ym) {
+      window.ym =
+        window.ym ||
+        function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+      window.ym.l = 1 * new Date();
+      const exists = Array.from(document.scripts).some((x) => x.src === "https://mc.yandex.ru/metrika/tag.js");
+      if (!exists) {
+        const k = document.createElement("script");
+        k.async = true;
+        k.src = "https://mc.yandex.ru/metrika/tag.js";
+        document.head.appendChild(k);
+      }
+    }
+
+    window.ym(id, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true,
+    });
+    window.__ymInited[id] = true;
+  }, []);
+}
+
+// Goals: Metrica > Goals mein inhi naamon se "JavaScript event" goals banayein
+const trackGoal = (goal, params) => {
+  try {
+    const id = ymId();
+    if (id && window.ym) window.ym(id, "reachGoal", goal, params);
+  } catch (e) {
+    /* tracking kabhi page ko nahi tornay dega */
+  }
+};
 
 function Divider() {
   return <div className="mx-auto h-px w-full max-w-6xl bg-gradient-to-r from-transparent via-[#a67c2a] to-transparent" />;
@@ -165,6 +216,7 @@ function AudioDemo() {
     const el = refs[name].current;
     if (!el) return;
     chainRef.current = chain;
+    trackGoal("audio_play", { track: name });
     stopOther(name);
     if (restart || el.ended) el.currentTime = 0;
     setActive(name);
@@ -387,31 +439,31 @@ function Hero({ active }) {
             The Voice Control book, the complete nine-lesson video course, and one month of Rina Pro AI Voice Coach.
           </p>
 
-          <div className="mt-10">
+          <div className="mt-12">
             <Price />
           </div>
 
           {active ? (
-            <div className="mt-10 flex flex-col items-stretch gap-5 sm:flex-row sm:gap-6 lg:gap-8 sm:flex-wrap sm:justify-center lg:justify-start">
-              <a href={BUNDLE_URL} className={goldBtn}>
+            <div className="mt-16 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:justify-start lg:gap-10">
+              <a href={BUNDLE_URL} onClick={() => trackGoal("bundle_buy_click", { place: "hero" })} className={goldBtn}>
                 Get the Year-End Bundle — $49
               </a>
-              <a href={PREVIEW_URL} target="_blank" rel="noopener noreferrer" className={outlineBtn}>
+              <a href={PREVIEW_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackGoal("book_preview_click")} className={outlineBtn}>
                 Free Book Preview
               </a>
             </div>
           ) : (
-            <div className="mt-10 flex flex-col items-stretch gap-5 sm:flex-row sm:gap-6 lg:gap-8 sm:flex-wrap sm:justify-center lg:justify-start">
+            <div className="mt-16 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:justify-start lg:gap-10">
               <p className={`${serif} rounded-md border border-[#a67c2a]/60 bg-[#d9a93f]/10 px-8 py-4 text-center text-lg font-bold text-[#f0d284]`}>
                 The year-end offer has ended.
               </p>
-              <a href={PREVIEW_URL} target="_blank" rel="noopener noreferrer" className={outlineBtn}>
+              <a href={PREVIEW_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackGoal("book_preview_click")} className={outlineBtn}>
                 Free Book Preview
               </a>
             </div>
           )}
 
-          {active && <Deadline className="mt-5" />}
+          {active && <Deadline className="mt-8" />}
         </div>
 
         {/* Bundle visual */}
@@ -560,20 +612,20 @@ function About() {
 function FinalCTA({ active }) {
   return (
     <section className="overflow-hidden py-16 sm:py-24 lg:py-32">
-      <div className="mx-auto grid max-w-[1400px] items-center md:grid-cols-[1.05fr_1fr]">
+      <div className="mx-auto grid max-w-[1400px] md:grid-cols-[1.05fr_1fr]">
         {/* Left: desk photo, fades into the black on the right (and bottom on mobile) */}
-        <div className="relative">
+        <div className="relative md:min-h-[640px]">
           <img
             src={FINAL_IMG}
             alt="Voice Control book, video lesson on a laptop and Rina Pro on a phone, with a notebook reading I speak with clarity and confidence"
-            className="block h-auto w-full object-cover [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] md:h-full md:min-h-[760px] md:[mask-image:linear-gradient(to_right,#000_72%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,#000_72%,transparent_100%)]"
+            className="block h-auto w-full object-cover [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] md:absolute md:inset-0 md:h-full md:object-left md:[mask-image:linear-gradient(to_right,#000_72%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,#000_72%,transparent_100%)]"
             loading="lazy"
             draggable="false"
           />
         </div>
 
         {/* Right: copy */}
-        <div className="px-5 pb-24 text-center sm:px-8 md:py-32 md:pl-4 md:pr-12 lg:pr-20">
+        <div className="flex flex-col justify-center px-5 pb-24 text-center sm:px-8 md:py-32 md:pl-4 md:pr-12 lg:pr-20">
           <h2 className={`${serif} pb-1 text-4xl font-bold leading-[1.2] sm:text-5xl ${goldText}`}>
             Start with one sentence you want to deliver better.
           </h2>
@@ -588,7 +640,7 @@ function FinalCTA({ active }) {
           {active ? (
             <>
               <div className="mt-12">
-                <a href={BUNDLE_URL} className={`${goldBtn} w-full sm:w-auto sm:px-14 sm:text-xl`}>
+                <a href={BUNDLE_URL} onClick={() => trackGoal("bundle_buy_click", { place: "final" })} className={`${goldBtn} w-full sm:w-auto sm:px-14 sm:text-xl`}>
                   Get the Year-End Bundle — $49
                 </a>
               </div>
@@ -608,6 +660,7 @@ function FinalCTA({ active }) {
 /* ------------------------------------------------------------------ */
 export default function YearEndBundlePage() {
   const active = useOfferActive();
+  useYandexMetrica();
   return (
     <div className="overflow-x-hidden bg-[#0a0807]">
       <YearEndNav />
