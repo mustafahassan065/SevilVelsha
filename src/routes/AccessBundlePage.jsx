@@ -1,19 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-/* ------------------------------------------------------------------ */
-/*  CONFIG: teeno buttons ke links yahan hain                          */
-/* ------------------------------------------------------------------ */
-// 1) Book: wahi page jo "Free Book Preview" button par khulta hai
+
 const BOOK_URL = "/voice-control-pdf";
-// 2) Video course: nine lessons wala course dashboard (= https://sevilvelsha.com/voice-control-dashboard)
+
 const COURSE_URL = "/voice-control-dashboard";
-// 3) Rina app: 30 days Pro activate karne ke liye
+
 const RINA_URL = "https://voicecontrol.tech/dashboard";
 
-/* ------------------------------------------------------------------ */
-/*  Design tokens (Year-End page jaisay)                               */
-/* ------------------------------------------------------------------ */
+
+const BOOK_COVER_IMG = "/images/pages/book-cover.png"; // asli front cover, flat (seedha, 3D nahi)
+const COURSE_PHOTO_IMG = "/images/herogirl.png"; // Sevil ki teaching wali photo
+const RINA_SCREEN_IMG = "/images/rinafeedback.png"; // Rina ki feedback screen ka asli screenshot
+
+
 const serif = "font-['Georgia','Times_New_Roman',serif]";
 const goldText =
   "bg-gradient-to-b from-[#fbe9ae] via-[#e9bd55] to-[#b98a2e] bg-clip-text text-transparent [text-shadow:none]";
@@ -21,38 +21,66 @@ const goldBtn =
   "inline-flex w-full items-center justify-center rounded-md bg-gradient-to-b from-[#ecc566] to-[#c08f31] px-6 py-[16px] text-center text-[17px] font-bold text-[#1a1306] shadow-[0_8px_26px_rgba(214,163,56,0.28)] ring-1 ring-[#f3d98b]/40 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#f3d98b]";
 const bodyText = "text-[#cfc6b0]";
 
-const ICONS = {
-  book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zm2 14h13M9 7h6",
-  video: "M4 5h16v11H4zM8 20h8M12 16v4M10 8.5v4l4-2z",
-  mic: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
-};
-
 const ACTIONS = [
   {
-    step: "1",
-    icon: ICONS.book,
-    title: "The Book",
+    key: "book",
+    title: "Voice Control Book",
+    label: "Digital PDF",
     text: "Get your copy of the Voice Control book as a PDF.",
-    label: "Download the Book",
+    button: "Download the Book",
     href: BOOK_URL,
+    img: BOOK_COVER_IMG,
+    alt: "Voice Control book front cover",
+    fit: "contain",
   },
   {
-    step: "2",
-    icon: ICONS.video,
-    title: "The Video Course",
+    key: "course",
+    title: "Voice Control Video Course",
+    label: "9 lessons unlocked",
     text: "Open the Voice Control course with all nine lessons unlocked.",
-    label: "Watch the Video Course",
+    button: "Start the Course",
     href: COURSE_URL,
+    img: COURSE_PHOTO_IMG,
+    alt: "Sevil Velsha teaching the Voice Control video course",
+    fit: "cover",
   },
   {
-    step: "3",
-    icon: ICONS.mic,
-    title: "Rina Pro Voice AI",
+    key: "rina",
+    title: "Rina Pro AI Voice Coach",
+    label: "30 days of Pro access",
     text: "Open the Rina app so you can activate your included 30 days of Pro access.",
-    label: "Activate 30 Days of Voice AI",
+    button: "Activate Rina Pro",
     href: RINA_URL,
+    img: RINA_SCREEN_IMG,
+    alt: "Rina feedback screen showing pitch, pace and pause feedback",
+    fit: "contain",
   },
 ];
+
+// Card ke upar asli product visual. Image na mile to saaf placeholder dikhta hai.
+function Visual({ src, alt, fit }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="relative flex h-72 w-full items-center justify-center overflow-hidden rounded-lg border border-[#a67c2a]/40 bg-[radial-gradient(ellipse_at_50%_35%,rgba(140,100,24,0.3),#0a0807_78%)]">
+      {failed ? (
+        <p className="px-6 text-sm italic text-[#8f866f]">Image yahan aayegi</p>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          draggable="false"
+          onError={() => setFailed(true)}
+          className={
+            fit === "cover"
+              ? "h-full w-full object-cover object-top"
+              : "h-full w-full object-contain p-5 drop-shadow-[0_14px_26px_rgba(0,0,0,0.65)]"
+          }
+        />
+      )}
+    </div>
+  );
+}
 
 // Site ke andar ke path ke liye <Link>, bahar ke link ke liye normal <a>
 function ActionLink({ href, className, children }) {
@@ -74,9 +102,7 @@ function Divider() {
   return <div className="mx-auto h-px w-full max-w-6xl bg-gradient-to-r from-transparent via-[#a67c2a] to-transparent" />;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Chota navbar + footer (sirf is page ke liye)                       */
-/* ------------------------------------------------------------------ */
+
 function MiniNav() {
   return (
     <header className="border-b border-[#a67c2a]/30 bg-[#0a0807]">
@@ -102,9 +128,7 @@ function MiniFooter() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Page                                                               */
-/* ------------------------------------------------------------------ */
+
 export default function AccessBundlePage() {
   // Ye private page hai, search engines mein nahi aana chahiye
   useEffect(() => {
@@ -151,31 +175,20 @@ export default function AccessBundlePage() {
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3 md:gap-10">
             {ACTIONS.map((a) => (
               <article
-                key={a.step}
-                className="flex flex-col items-center rounded-xl border border-[#a67c2a]/50 bg-[#100d09] px-7 pb-9 pt-10 text-center shadow-[0_18px_50px_rgba(0,0,0,0.6)]"
+                key={a.key}
+                className="flex flex-col items-center rounded-xl border border-[#a67c2a]/50 bg-[#100d09] p-5 pb-9 text-center shadow-[0_18px_50px_rgba(0,0,0,0.6)] sm:p-6 sm:pb-10"
               >
-                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 text-[#e9bd55] shadow-[0_0_30px_rgba(217,169,63,0.15)]">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-11 w-11"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d={a.icon} />
-                  </svg>
-                </span>
+                <Visual src={a.img} alt={a.alt} fit={a.fit} />
 
-                <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-[#d9a93f]">Step {a.step}</p>
-                <h2 className={`${serif} mt-3 text-2xl font-bold text-[#f0d284]`}>{a.title}</h2>
+                <p className="mt-7 rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#e9bd55]">
+                  {a.label}
+                </p>
+                <h2 className={`${serif} mt-5 text-2xl font-bold text-[#f0d284]`}>{a.title}</h2>
                 <p className={`mt-4 max-w-[300px] text-[17px] leading-[1.85] ${bodyText}`}>{a.text}</p>
 
-                <div className="mt-auto w-full pt-9">
+                <div className="mt-auto w-full px-2 pt-9 sm:px-3">
                   <ActionLink href={a.href} className={goldBtn}>
-                    {a.label}
+                    {a.button}
                   </ActionLink>
                 </div>
               </article>

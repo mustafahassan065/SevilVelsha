@@ -2,40 +2,35 @@ import { useEffect, useRef, useState } from "react";
 import YearEndNav from "./YearEndNav";
 import YearEndFooter from "./YearEndFooter";
 
-/* ------------------------------------------------------------------ */
-/*  CONFIG: yahan sirf paths / links change karne hain                 */
-/* ------------------------------------------------------------------ */
-const BUNDLE_URL = "https://buy.stripe.com/test_cNi8wO0yH23n7HMbZ6gIo07"; // dono gold buttons isi par jayenge
-const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; // existing free preview
-// Yandex Metrica: is page ka alag counter. Metrica se counter ID (sirf number) yahan paste karein.
-// Khali / "REPLACE_WITH_COUNTER_ID" rahega to tracking load hi nahi hogi.
+
+const BUNDLE_URL = "https://buy.stripe.com/test_cNi8wO0yH23n7HMbZ6gIo07"; 
+const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; 
+
 const YANDEX_METRICA_ID = "114986947";
-const CURRENCY = "USD"; // checkout ki currency se match karo (USD ya CAD)
+const CURRENCY = "USD"; 
 
 const AUTHOR_IMG = "/images/herogirl.png"; // author photo
-// Do alag audios (placeholders: apni files in paths par rakh dein ya paths badal dein)
+
 const BEFORE_AUDIO_SRC = "/audios/Before.mp3"; // "Before" wali audio
 const AFTER_AUDIO_SRC = "/audios/After.mp3"; // "After" wali audio
 
 const BUNDLE_IMG = "/images/pages/bundle3.png"; // hero: laptop + phone + book (3D)
 const FINAL_IMG = "/images/pages/final-offer.jpg"; // last section: left side desk photo
 
-// Offer 31 Dec 2026, 11:59 PM Pacific tak. Midnight PT = 1 Jan 2027, 08:00 UTC (PST)
+
 const OFFER_END_UTC = Date.parse("2027-01-01T08:00:00Z");
 
-// Transcript ko apni final audio ke mutabiq update karna
+
 const TRANSCRIPT = [
   { who: "Before", text: "“I have an idea to get back as on check.”" },
   { who: "Rina feedback", text: "Rina AI has brought calmness and composure to the voice." },
   { who: "After", text: "“I have an idea to get back as on check”" },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Shared design tokens (sample image se)                             */
-/* ------------------------------------------------------------------ */
+
 const serif = "font-['Georgia','Times_New_Roman',serif]";
 
-// Gold gradient text (headings, price)
+
 const goldText =
   "bg-gradient-to-b from-[#fbe9ae] via-[#e9bd55] to-[#b98a2e] bg-clip-text text-transparent [text-shadow:none]";
 
@@ -47,9 +42,7 @@ const outlineBtn =
 
 const bodyText = "text-[#cfc6b0]";
 
-/* ------------------------------------------------------------------ */
-/*  Yandex Metrica (sirf is page par load hota hai)                    */
-/* ------------------------------------------------------------------ */
+
 const ymId = () => Number(YANDEX_METRICA_ID) || 0;
 
 function useYandexMetrica() {
@@ -85,13 +78,13 @@ function useYandexMetrica() {
   }, []);
 }
 
-// Goals: Metrica > Goals mein inhi naamon se "JavaScript event" goals banayein
+
 const trackGoal = (goal, params) => {
   try {
     const id = ymId();
     if (id && window.ym) window.ym(id, "reachGoal", goal, params);
   } catch (e) {
-    /* tracking kabhi page ko nahi tornay dega */
+    
   }
 };
 
@@ -133,24 +126,29 @@ function Price({ center = false, large = false }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Bundle visual (3D image: laptop + phone + gold book)               */
-/* ------------------------------------------------------------------ */
+
 function BundleVisual() {
+  
+  const fade =
+    "linear-gradient(to right, transparent 0%, #000 9%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 4%, #000 84%, transparent 100%)";
   return (
     <img
       src={BUNDLE_IMG}
       alt="Voice Control book, video course on a laptop, and Rina Pro AI Voice Coach on a phone"
-      className="mx-auto h-auto w-full max-w-[720px] [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)]"
+      className="h-auto w-full max-w-[720px] lg:max-w-none lg:origin-top-right lg:scale-[1.06]"
+      style={{
+        WebkitMaskImage: fade,
+        maskImage: fade,
+        WebkitMaskComposite: "source-in",
+        maskComposite: "intersect",
+      }}
       loading="eager"
       draggable="false"
     />
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Audio demo: Before ▸ Play ◂ After (sample jaisa)                   */
-/* ------------------------------------------------------------------ */
+
 function fmt(s) {
   if (!isFinite(s)) return "0:00";
   const m = Math.floor(s / 60);
@@ -417,21 +415,30 @@ function AudioDemo() {
 /* ------------------------------------------------------------------ */
 function Hero({ active }) {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-5 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:pb-40 lg:pt-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-14 lg:grid-cols-[1fr_1.15fr]">
-        {/* Copy */}
-        <div className="text-center lg:text-left">
+    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-4 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:pb-40 lg:pt-28">
+      {/* Desktop: text 40% / image 60%.  Mobile: headline -> image -> details -> price -> buttons */}
+      <div className="mx-auto grid max-w-[1500px] gap-x-10 gap-y-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-y-0">
+        {/* 1) Badge + headline */}
+        <div className="relative z-10 text-center lg:col-start-1 lg:row-start-1 lg:text-left">
           <p className="inline-block rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#e9bd55]">
             Year-End Offer · 50% Off
           </p>
 
-          <h1 className={`${serif} mt-8 pb-1 text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl lg:text-[60px] ${goldText}`}>
+          <h1 className={`${serif} mt-8 pb-1 text-[29px] font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-[48px] ${goldText}`}>
             Make your point with a voice people can follow.
           </h1>
+        </div>
 
-          <p className={`${serif} mx-auto mt-8 max-w-xl text-[18px] italic leading-[1.85] lg:mx-0 ${bodyText}`}>
-            Speak more clearly and confidently in meetings, interviews, and presentations. Learn how pitch, pacing,
-            and pauses shape what people hear, then get feedback on your own delivery.
+        {/* 2) Bundle visual: desktop par right (60%), book ka top headline ki pehli line ke barabar */}
+        <div className="flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-end lg:pt-8">
+          <BundleVisual />
+        </div>
+
+        {/* 3) Details, price, buttons */}
+        <div className="relative z-10 text-center lg:col-start-1 lg:row-start-2 lg:mt-10 lg:text-left">
+          <p className={`${serif} mx-auto max-w-xl text-[18px] italic leading-[1.85] lg:mx-0 ${bodyText}`}>
+            Speak more clearly and confidently in meetings, interviews, and presentations, with feedback on your own
+            delivery.
           </p>
 
           <p className={`mx-auto mt-6 max-w-xl text-[17px] leading-[1.85] lg:mx-0 ${bodyText}`}>
@@ -444,7 +451,7 @@ function Hero({ active }) {
           </div>
 
           {active ? (
-            <div className="mt-16 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:justify-start lg:gap-10">
+            <div className="mt-14 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:max-w-[440px] lg:flex-col lg:items-stretch lg:gap-6">
               <a href={BUNDLE_URL} onClick={() => trackGoal("bundle_buy_click", { place: "hero" })} className={goldBtn}>
                 Get the Year-End Bundle — $49
               </a>
@@ -453,7 +460,7 @@ function Hero({ active }) {
               </a>
             </div>
           ) : (
-            <div className="mt-16 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:justify-start lg:gap-10">
+            <div className="mt-14 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:max-w-[440px] lg:flex-col lg:items-stretch lg:gap-6">
               <p className={`${serif} rounded-md border border-[#a67c2a]/60 bg-[#d9a93f]/10 px-8 py-4 text-center text-lg font-bold text-[#f0d284]`}>
                 The year-end offer has ended.
               </p>
@@ -464,11 +471,6 @@ function Hero({ active }) {
           )}
 
           {active && <Deadline className="mt-8" />}
-        </div>
-
-        {/* Bundle visual */}
-        <div className="flex items-center justify-center">
-          <BundleVisual />
         </div>
       </div>
     </section>
@@ -543,33 +545,202 @@ function WhatYouGet() {
   );
 }
 
-const useCases = [
-  { icon: "M3 5h18v11H8l-5 4z", where: "In a meeting", text: "give your recommendation a clear finish and pause before you move on." },
-  { icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5v5l3 2", where: "In an interview", text: "slow down on the detail you want the listener to remember." },
-  { icon: "M4 4h16v11H4zM8 20h8M12 15v5", where: "In a presentation", text: "pause before the point you want people to take away." },
+
+const USEIT_CSS = `
+.ue-card{opacity:0;transform:translateY(22px)}
+.ue-in .ue-card{animation:ue-reveal .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes ue-reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* Meeting: pitch line draw hoti hai, end par gently neeche girti hai, phir ek beat ruk kar dot */
+.ue-pitch{stroke-dasharray:1;stroke-dashoffset:0}
+.ue-in .ue-pitch{animation:ue-draw 1.9s cubic-bezier(.35,.1,.25,1) both;animation-delay:calc(var(--d) + .8s)}
+@keyframes ue-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ue-pitchdot{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px #f3cd6a)}
+.ue-in .ue-pitchdot{animation:ue-pop .9s ease-out both;animation-delay:calc(var(--d) + 2.7s)}
+@keyframes ue-pop{0%{opacity:0;transform:scale(.2)}55%{opacity:1;transform:scale(1.6)}100%{opacity:1;transform:scale(1)}}
+
+/* Interview: haath tez shuru hota hai, phir saaf slow hota hai; "slow down" halka sa roshan */
+.ue-in .ue-hand{animation:ue-hand 3.6s cubic-bezier(.1,.65,.2,1) both;animation-delay:calc(var(--d) + .8s)}
+@keyframes ue-hand{from{transform:rotate(0deg)}to{transform:rotate(420deg)}}
+.ue-in .ue-slow{animation:ue-glow 2.2s ease-in-out both;animation-delay:calc(var(--d) + 2.6s)}
+@keyframes ue-glow{from{opacity:.18;color:#8f866f;text-shadow:none}to{opacity:1;color:#f3cd6a;text-shadow:0 0 10px rgba(243,205,106,.7)}}
+.ue-in .ue-hl{animation:ue-hl 3.4s cubic-bezier(.3,.1,.2,1) both;animation-delay:calc(var(--d) + 1.2s)}
+@keyframes ue-hl{from{background-size:0% 2px;color:inherit}to{background-size:100% 2px}}
+
+/* Presentation: dot screen par chalta hai, ek beat ruk kar main point roshan karta hai */
+.ue-dot{opacity:0;transform:translateX(42px)}
+.ue-in .ue-dot{animation:ue-dot 2.6s ease-in-out both;animation-delay:calc(var(--d) + .8s)}
+@keyframes ue-dot{0%{transform:translateX(0);opacity:0}10%{opacity:1}58%{transform:translateX(42px);opacity:1}82%{transform:translateX(42px);opacity:1}100%{transform:translateX(42px);opacity:0}}
+.ue-main{filter:drop-shadow(0 0 5px #f3cd6a)}
+.ue-in .ue-main{animation:ue-light .8s ease-out both;animation-delay:calc(var(--d) + 3s)}
+@keyframes ue-light{from{opacity:.18;filter:none}to{opacity:1;filter:drop-shadow(0 0 5px #f3cd6a)}}
+.ue-in .ue-late{animation:ue-fade .8s ease-out both;animation-delay:calc(var(--d) + 3s)}
+@keyframes ue-fade{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion: reduce){
+  .ue-card{opacity:1!important;transform:none!important}
+  .ue-card,.ue-card *{animation:none!important}
+}
+`;
+
+function useInViewOnce(threshold = 0.2) {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold, rootMargin: "0px 0px -8% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, seen];
+}
+
+const iconProps = {
+  viewBox: "0 0 100 100",
+  className: "h-14 w-14",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2.4,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+};
+
+function MeetingIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M18 24H82a8 8 0 0 1 8 8V62a8 8 0 0 1-8 8H46L32 84V70H18a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8Z" />
+      <path
+        className="ue-pitch"
+        pathLength="1"
+        d="M22 40C30 36 38 35 46 38C54 41 60 42 66 49C71 54 75 57 78 58"
+        stroke="#f3cd6a"
+        strokeWidth="3.2"
+      />
+      <circle className="ue-pitchdot" cx="78" cy="58" r="3.6" fill="#f3cd6a" stroke="none" />
+    </svg>
+  );
+}
+
+function InterviewIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="50" cy="50" r="36" />
+      <path d="M50 18v6M50 76v6M18 50h6M76 50h6" strokeWidth="2" />
+      <g className="ue-hand" style={{ transformOrigin: "50px 50px", transform: "rotate(60deg)" }}>
+        <line x1="50" y1="50" x2="50" y2="26" stroke="#f3cd6a" strokeWidth="3.4" />
+      </g>
+      <line x1="50" y1="50" x2="50" y2="36" strokeWidth="3" opacity="0.55" transform="rotate(200 50 50)" />
+      <circle cx="50" cy="50" r="3.4" fill="#f3cd6a" stroke="none" />
+    </svg>
+  );
+}
+
+function PresentationIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="12" y="18" width="76" height="52" rx="4" />
+      <path d="M50 70v10M36 82h28" />
+      <path d="M22 30h22" opacity="0.5" strokeWidth="2.2" />
+      <path d="M22 38h14" opacity="0.35" strokeWidth="2.2" />
+      <rect className="ue-main" x="54" y="48" width="24" height="12" rx="2.5" fill="#f3cd6a" stroke="none" />
+      <circle className="ue-dot" cx="24" cy="54" r="3.8" fill="#f3cd6a" stroke="none" />
+    </svg>
+  );
+}
+
+const USE_CASES = [
+  {
+    key: "meeting",
+    where: "In a meeting",
+    Icon: MeetingIcon,
+    quote: (
+      <>
+        “I recommend option two. <span className="text-[#f3cd6a]">↘</span>”
+      </>
+    ),
+    teach: "A gold pitch line falls on two, showing where to lower the pitch.",
+  },
+  {
+    key: "interview",
+    where: "In an interview",
+    Icon: InterviewIcon,
+    caption: "slow down",
+    quote: (
+      <>
+        “We cut turnaround time by{" "}
+        <span
+          className="ue-hl bg-gradient-to-r from-[#f3cd6a] to-[#f3cd6a] bg-[length:100%_2px] bg-bottom bg-no-repeat pb-0.5"
+        >
+          three days
+        </span>
+        .”
+      </>
+    ),
+    teach: "The highlight moves more slowly across three days, showing which detail to give more time.",
+  },
+  {
+    key: "presentation",
+    where: "In a presentation",
+    Icon: PresentationIcon,
+    quote: (
+      <>
+        “Here’s what changed.{" "}
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#d9a93f]">[pause]</span>{" "}
+        <span className="ue-late">We doubled our capacity.</span>”
+      </>
+    ),
+    teach: "The reveal pauses for one beat before the main point appears, so visitors experience the timing.",
+  },
 ];
 
 function UseIt() {
+  const [ref, seen] = useInViewOnce(0.2);
   return (
     <section className="px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
+      <style>{USEIT_CSS}</style>
       <div className="mx-auto max-w-6xl">
         <h2 className={`${serif} pb-1 text-center text-4xl font-bold sm:text-5xl ${goldText}`}>
           Use it the next time you speak
         </h2>
 
-        <div className="mt-16 grid gap-14 md:grid-cols-3 md:gap-12">
-          {useCases.map((u) => (
-            <div key={u.where} className="flex flex-col items-center text-center">
-              <span className="flex h-24 w-24 items-center justify-center rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 text-[#e9bd55] shadow-[0_0_30px_rgba(217,169,63,0.15)]">
-                <svg viewBox="0 0 24 24" className="h-11 w-11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d={u.icon} />
-                </svg>
+        <div ref={ref} className={`mt-16 grid gap-8 md:grid-cols-3 md:gap-10 ${seen ? "ue-in" : ""}`}>
+          {USE_CASES.map((u, i) => (
+            <article
+              key={u.key}
+              className="ue-card flex flex-col items-center rounded-xl border border-[#a67c2a]/50 bg-[#100d09] px-7 pb-10 pt-10 text-center shadow-[0_18px_50px_rgba(0,0,0,0.6)]"
+              style={{ "--d": `${i * 1.5}s` }}
+            >
+              <span className="relative mb-10 flex h-24 w-24 items-center justify-center rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 text-[#e9bd55] shadow-[0_0_30px_rgba(217,169,63,0.15)]">
+                <u.Icon />
+                {u.caption && (
+                  <span className="ue-slow absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-[#f3cd6a]">
+                    {u.caption}
+                  </span>
+                )}
               </span>
-              <p className={`mt-8 max-w-[320px] text-[18px] leading-[1.85] ${bodyText}`}>
-                <span className={`${serif} font-bold text-[#f0d284]`}>{u.where}, </span>
-                {u.text}
+
+              <h3 className={`${serif} text-2xl font-bold text-[#f0d284]`}>{u.where}</h3>
+
+              <p className={`${serif} mt-6 rounded-lg border border-[#a67c2a]/30 bg-[#d9a93f]/5 px-5 py-4 text-[19px] italic leading-[1.7] text-[#efe3b8]`}>
+                {u.quote}
               </p>
-            </div>
+
+              <p className={`mt-6 max-w-[320px] text-[17px] leading-[1.85] ${bodyText}`}>{u.teach}</p>
+            </article>
           ))}
         </div>
       </div>
