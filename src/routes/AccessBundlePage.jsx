@@ -11,7 +11,7 @@ const RINA_URL = "https://voicecontrol.tech/dashboard";
 
 const BOOK_COVER_IMG = "/images/pages/book-cover.png"; // asli front cover, flat (seedha, 3D nahi)
 const COURSE_PHOTO_IMG = "/images/herogirl.png"; // Sevil ki teaching wali photo
-const RINA_SCREEN_IMG = "/images/rinafeedback.png"; // Rina ki feedback screen ka asli screenshot
+const RINA_SCREEN_IMG = "/images/rinapro.png"; // Rina ki feedback screen ka asli screenshot
 
 
 const serif = "font-['Georgia','Times_New_Roman',serif]";

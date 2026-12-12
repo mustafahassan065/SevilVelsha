@@ -415,7 +415,7 @@ function AudioDemo() {
 /* ------------------------------------------------------------------ */
 function Hero({ active }) {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-4 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:pb-40 lg:pt-28">
+    <section className="bg-[radial-gradient(ellipse_at_72%_40%,rgba(140,100,24,0.28),transparent_62%)] px-4 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:pb-40 lg:pt-[76px]">
       {/* Desktop: text 40% / image 60%.  Mobile: headline -> image -> details -> price -> buttons */}
       <div className="mx-auto grid max-w-[1500px] gap-x-10 gap-y-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-y-0">
         {/* 1) Badge + headline */}
@@ -430,12 +430,12 @@ function Hero({ active }) {
         </div>
 
         {/* 2) Bundle visual: desktop par right (60%), book ka top headline ki pehli line ke barabar */}
-        <div className="flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-end lg:pt-8">
+        <div className="flex justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mt-[7%] lg:justify-end lg:pt-0">
           <BundleVisual />
         </div>
 
         {/* 3) Details, price, buttons */}
-        <div className="relative z-10 text-center lg:col-start-1 lg:row-start-2 lg:mt-10 lg:text-left">
+        <div className="relative z-10 text-center lg:col-start-1 lg:row-start-2 lg:mt-8 lg:text-left">
           <p className={`${serif} mx-auto max-w-xl text-[18px] italic leading-[1.85] lg:mx-0 ${bodyText}`}>
             Speak more clearly and confidently in meetings, interviews, and presentations, with feedback on your own
             delivery.
@@ -446,12 +446,12 @@ function Hero({ active }) {
             The Voice Control book, the complete nine-lesson video course, and one month of Rina Pro AI Voice Coach.
           </p>
 
-          <div className="mt-12">
+          <div className="mt-12 lg:mt-6">
             <Price />
           </div>
 
           {active ? (
-            <div className="mt-14 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:max-w-[440px] lg:flex-col lg:items-stretch lg:gap-6">
+            <div className="mt-14 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:mt-7 lg:max-w-[440px] lg:flex-col lg:items-stretch lg:gap-4">
               <a href={BUNDLE_URL} onClick={() => trackGoal("bundle_buy_click", { place: "hero" })} className={goldBtn}>
                 Get the Year-End Bundle — $49
               </a>
@@ -460,7 +460,7 @@ function Hero({ active }) {
               </a>
             </div>
           ) : (
-            <div className="mt-14 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:max-w-[440px] lg:flex-col lg:items-stretch lg:gap-6">
+            <div className="mt-14 flex flex-col items-stretch gap-7 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-8 lg:mt-7 lg:max-w-[440px] lg:flex-col lg:items-stretch lg:gap-4">
               <p className={`${serif} rounded-md border border-[#a67c2a]/60 bg-[#d9a93f]/10 px-8 py-4 text-center text-lg font-bold text-[#f0d284]`}>
                 The year-end offer has ended.
               </p>
@@ -470,7 +470,7 @@ function Hero({ active }) {
             </div>
           )}
 
-          {active && <Deadline className="mt-8" />}
+          {active && <Deadline className="mt-8 lg:mt-5" />}
         </div>
       </div>
     </section>
@@ -547,34 +547,35 @@ function WhatYouGet() {
 
 
 const USEIT_CSS = `
-.ue-card{opacity:0;transform:translateY(22px)}
-.ue-in .ue-card{animation:ue-reveal .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
-@keyframes ue-reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Cards: quick staggered fade + slight rise (har card apne scroll par chalta hai) */
+.ue-card{opacity:0;transform:translateY(18px)}
+.ue-card.ue-in{animation:ue-reveal .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes ue-reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* Meeting: pitch line draw hoti hai, end par gently neeche girti hai, phir ek beat ruk kar dot */
+/* Meeting: pitch line draw hoti hai, end par dot gently neeche girta hai aur wahin ruka rehta hai */
 .ue-pitch{stroke-dasharray:1;stroke-dashoffset:0}
-.ue-in .ue-pitch{animation:ue-draw 1.9s cubic-bezier(.35,.1,.25,1) both;animation-delay:calc(var(--d) + .8s)}
+.ue-in .ue-pitch{animation:ue-draw 1.1s cubic-bezier(.4,.1,.25,1) both;animation-delay:calc(var(--d) + .45s)}
 @keyframes ue-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .ue-pitchdot{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px #f3cd6a)}
-.ue-in .ue-pitchdot{animation:ue-pop .9s ease-out both;animation-delay:calc(var(--d) + 2.7s)}
-@keyframes ue-pop{0%{opacity:0;transform:scale(.2)}55%{opacity:1;transform:scale(1.6)}100%{opacity:1;transform:scale(1)}}
+.ue-in .ue-pitchdot{animation:ue-drop .7s ease-out both;animation-delay:calc(var(--d) + 1.35s)}
+@keyframes ue-drop{0%{opacity:0;transform:translateY(-5px) scale(.3)}60%{opacity:1;transform:translateY(1.5px) scale(1.5)}100%{opacity:1;transform:none}}
 
 /* Interview: haath tez shuru hota hai, phir saaf slow hota hai; "slow down" halka sa roshan */
-.ue-in .ue-hand{animation:ue-hand 3.6s cubic-bezier(.1,.65,.2,1) both;animation-delay:calc(var(--d) + .8s)}
-@keyframes ue-hand{from{transform:rotate(0deg)}to{transform:rotate(420deg)}}
-.ue-in .ue-slow{animation:ue-glow 2.2s ease-in-out both;animation-delay:calc(var(--d) + 2.6s)}
+.ue-in .ue-hand{animation:ue-hand 2.6s cubic-bezier(.08,.6,.2,1) both;animation-delay:calc(var(--d) + .45s)}
+@keyframes ue-hand{from{transform:rotate(60deg)}to{transform:rotate(450deg)}}
+.ue-in .ue-slow{animation:ue-glow 1.4s ease-in-out both;animation-delay:calc(var(--d) + 1.5s)}
 @keyframes ue-glow{from{opacity:.18;color:#8f866f;text-shadow:none}to{opacity:1;color:#f3cd6a;text-shadow:0 0 10px rgba(243,205,106,.7)}}
-.ue-in .ue-hl{animation:ue-hl 3.4s cubic-bezier(.3,.1,.2,1) both;animation-delay:calc(var(--d) + 1.2s)}
-@keyframes ue-hl{from{background-size:0% 2px;color:inherit}to{background-size:100% 2px}}
+.ue-in .ue-hl{animation:ue-hl 2.2s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--d) + .8s)}
+@keyframes ue-hl{from{background-size:0% 2px}to{background-size:100% 2px}}
 
 /* Presentation: dot screen par chalta hai, ek beat ruk kar main point roshan karta hai */
-.ue-dot{opacity:0;transform:translateX(42px)}
-.ue-in .ue-dot{animation:ue-dot 2.6s ease-in-out both;animation-delay:calc(var(--d) + .8s)}
-@keyframes ue-dot{0%{transform:translateX(0);opacity:0}10%{opacity:1}58%{transform:translateX(42px);opacity:1}82%{transform:translateX(42px);opacity:1}100%{transform:translateX(42px);opacity:0}}
+.ue-dot{opacity:0}
+.ue-in .ue-dot{animation:ue-dot 2.3s ease-in-out both;animation-delay:calc(var(--d) + .45s)}
+@keyframes ue-dot{0%{transform:translateX(0);opacity:0}8%{opacity:1}38%{transform:translateX(42px);opacity:1}72%{transform:translateX(42px);opacity:1}90%{transform:translateX(42px);opacity:0}100%{transform:translateX(42px);opacity:0}}
 .ue-main{filter:drop-shadow(0 0 5px #f3cd6a)}
-.ue-in .ue-main{animation:ue-light .8s ease-out both;animation-delay:calc(var(--d) + 3s)}
+.ue-in .ue-main{animation:ue-light .7s ease-out both;animation-delay:calc(var(--d) + 2.05s)}
 @keyframes ue-light{from{opacity:.18;filter:none}to{opacity:1;filter:drop-shadow(0 0 5px #f3cd6a)}}
-.ue-in .ue-late{animation:ue-fade .8s ease-out both;animation-delay:calc(var(--d) + 3s)}
+.ue-in .ue-late{animation:ue-fade .7s ease-out both;animation-delay:calc(var(--d) + 2.05s)}
 @keyframes ue-fade{from{opacity:0}to{opacity:1}}
 
 @media (prefers-reduced-motion: reduce){
@@ -707,8 +708,35 @@ const USE_CASES = [
   },
 ];
 
+function UseCard({ u, i }) {
+  const [ref, seen] = useInViewOnce(0.25);
+  return (
+    <article
+      ref={ref}
+      className={`ue-card flex flex-col items-center rounded-xl border border-[#a67c2a]/50 bg-[#100d09] px-7 pb-10 pt-10 text-center shadow-[0_18px_50px_rgba(0,0,0,0.6)] ${seen ? "ue-in" : ""}`}
+      style={{ "--d": `${i * 0.18}s` }}
+    >
+      <span className="relative mb-10 flex h-24 w-24 items-center justify-center rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 text-[#e9bd55] shadow-[0_0_30px_rgba(217,169,63,0.15)]">
+        <u.Icon />
+        {u.caption && (
+          <span className="ue-slow absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-[#f3cd6a]">
+            {u.caption}
+          </span>
+        )}
+      </span>
+
+      <h3 className={`${serif} text-2xl font-bold text-[#f0d284]`}>{u.where}</h3>
+
+      <p className={`${serif} mt-6 rounded-lg border border-[#a67c2a]/30 bg-[#d9a93f]/5 px-5 py-4 text-[19px] italic leading-[1.7] text-[#efe3b8]`}>
+        {u.quote}
+      </p>
+
+      <p className={`mt-6 max-w-[320px] text-[17px] leading-[1.85] ${bodyText}`}>{u.teach}</p>
+    </article>
+  );
+}
+
 function UseIt() {
-  const [ref, seen] = useInViewOnce(0.2);
   return (
     <section className="px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <style>{USEIT_CSS}</style>
@@ -717,30 +745,9 @@ function UseIt() {
           Use it the next time you speak
         </h2>
 
-        <div ref={ref} className={`mt-16 grid gap-8 md:grid-cols-3 md:gap-10 ${seen ? "ue-in" : ""}`}>
+        <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-10">
           {USE_CASES.map((u, i) => (
-            <article
-              key={u.key}
-              className="ue-card flex flex-col items-center rounded-xl border border-[#a67c2a]/50 bg-[#100d09] px-7 pb-10 pt-10 text-center shadow-[0_18px_50px_rgba(0,0,0,0.6)]"
-              style={{ "--d": `${i * 1.5}s` }}
-            >
-              <span className="relative mb-10 flex h-24 w-24 items-center justify-center rounded-full border border-[#a67c2a]/60 bg-[#d9a93f]/10 text-[#e9bd55] shadow-[0_0_30px_rgba(217,169,63,0.15)]">
-                <u.Icon />
-                {u.caption && (
-                  <span className="ue-slow absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-[#f3cd6a]">
-                    {u.caption}
-                  </span>
-                )}
-              </span>
-
-              <h3 className={`${serif} text-2xl font-bold text-[#f0d284]`}>{u.where}</h3>
-
-              <p className={`${serif} mt-6 rounded-lg border border-[#a67c2a]/30 bg-[#d9a93f]/5 px-5 py-4 text-[19px] italic leading-[1.7] text-[#efe3b8]`}>
-                {u.quote}
-              </p>
-
-              <p className={`mt-6 max-w-[320px] text-[17px] leading-[1.85] ${bodyText}`}>{u.teach}</p>
-            </article>
+            <UseCard key={u.key} u={u} i={i} />
           ))}
         </div>
       </div>
@@ -780,20 +787,170 @@ function About() {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/*  Final offer image + animated laptop waveform                       */
+/* ------------------------------------------------------------------ */
+/*
+  Waveform ki position desktop screenshot se li gayi hai (image ke "cover" crop ke hisaab se
+  khud adjust hoti hai). Agar overlay thoda hila hua lage to sirf yeh numbers badlo:
+    cx, cy : waveform ka center (px, reference box ke andar)
+    w, h   : waveform ki chaurai / unchai
+    rot    : tilt (degrees)
+  WAVE_DEBUG = true karo to laal outline dikhegi.
+*/
+const WAVE_DEBUG = false;
+const WAVE_REF = { boxW: 1110, boxH: 1300, cx: 366, cy: 160, w: 182, h: 66, rot: -10 };
+
+const WAVE_N = 44;
+const WAVE_BARS = Array.from({ length: WAVE_N }, (_, i) => {
+  const t = i / (WAVE_N - 1);
+  const env = 0.2 + 0.8 * Math.pow(Math.sin(Math.PI * t), 1.15);
+  const rest = Math.max(0.1, Math.min(1, env * (0.45 + 0.55 * Math.abs(Math.sin(i * 1.7 + 0.4)))));
+  return {
+    rest,
+    a: (0.35 + 1.05 * Math.abs(Math.sin(i * 2.1))).toFixed(2),
+    b: (0.3 + 0.95 * Math.abs(Math.cos(i * 1.3 + 1))).toFixed(2),
+    c: (0.4 + 0.85 * Math.abs(Math.sin(i * 3.1 + 2))).toFixed(2),
+    delay: ((i % 7) * 0.014).toFixed(3),
+  };
+});
+
+const WAVE_CSS = `
+.wf{opacity:0;transition:opacity .2s ease-out}
+.wf.wf-on{opacity:1}
+.wf-bar{transform-origin:50% 50%}
+.wf-on .wf-bar{animation:wf-speak 1.4s ease-in-out both;animation-delay:var(--wd)}
+@keyframes wf-speak{
+  0%{transform:scaleY(.12)}
+  18%{transform:scaleY(var(--a))}
+  38%{transform:scaleY(var(--b))}
+  58%{transform:scaleY(var(--c))}
+  78%{transform:scaleY(var(--b))}
+  100%{transform:scaleY(1)}
+}
+`;
+
+function FinalImage() {
+  const boxRef = useRef(null);
+  const imgRef = useRef(null);
+  const [nat, setNat] = useState(null);
+  const [box, setBox] = useState(null);
+  const [play, setPlay] = useState(false);
+
+  // image ka asli size
+  useEffect(() => {
+    const im = imgRef.current;
+    if (im && im.complete && im.naturalWidth) setNat({ w: im.naturalWidth, h: im.naturalHeight });
+  }, []);
+
+  // box ka size (resize par bhi)
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // sirf ek baar, jab final offer nazar aaye (reduced-motion par nahi)
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || typeof window === "undefined") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPlay(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // object-cover + object-left ka hisaab: reference box se image ke andar, phir maujooda box par
+  let rect = null;
+  if (nat && box && box.w && box.h) {
+    const R = WAVE_REF;
+    const refScale = Math.max(R.boxW / nat.w, R.boxH / nat.h);
+    const refOffY = (R.boxH - nat.h * refScale) / 2;
+    const nx = R.cx / refScale;
+    const ny = (R.cy - refOffY) / refScale;
+    const s = Math.max(box.w / nat.w, box.h / nat.h);
+    const offY = (box.h - nat.h * s) / 2;
+    rect = { cx: nx * s, cy: ny * s + offY, w: (R.w / refScale) * s, h: (R.h / refScale) * s };
+  }
+
+  return (
+    <div ref={boxRef} className="relative md:min-h-[640px]">
+      <style>{WAVE_CSS}</style>
+      <img
+        ref={imgRef}
+        src={FINAL_IMG}
+        alt="Voice Control book, video lesson on a laptop and Rina Pro on a phone, with a notebook reading I speak with clarity and confidence"
+        className="block h-auto w-full object-cover [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] md:absolute md:inset-0 md:h-full md:object-left md:[mask-image:linear-gradient(to_right,#000_72%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,#000_72%,transparent_100%)]"
+        loading="lazy"
+        draggable="false"
+        onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+      />
+
+      {rect && (
+        <div
+          aria-hidden="true"
+          className={`wf pointer-events-none absolute z-10 ${play ? "wf-on" : ""}`}
+          style={{
+            left: rect.cx - rect.w / 2,
+            top: rect.cy - rect.h / 2,
+            width: rect.w,
+            height: rect.h,
+            transform: `rotate(${WAVE_REF.rot}deg)`,
+            outline: WAVE_DEBUG ? "1px solid red" : "none",
+          }}
+        >
+          {/* purani static waveform ko dhakne ke liye halka dark patch */}
+          <div
+            className="absolute"
+            style={{
+              inset: "-24% -12%",
+              background: "radial-gradient(ellipse at center, rgba(12,9,7,0.94) 0%, rgba(12,9,7,0.9) 55%, rgba(12,9,7,0) 100%)",
+            }}
+          />
+          <div className="absolute inset-0 flex items-center justify-between">
+            {WAVE_BARS.map((b, i) => (
+              <span
+                key={i}
+                className="wf-bar block rounded-full"
+                style={{
+                  width: `${(100 / WAVE_N) * 0.5}%`,
+                  height: `${b.rest * 100}%`,
+                  background: "linear-gradient(to bottom,#fbe9ae,#e9bd55 55%,#b98a2e)",
+                  boxShadow: "0 0 6px rgba(243,205,106,0.55)",
+                  "--a": b.a,
+                  "--b": b.b,
+                  "--c": b.c,
+                  "--wd": `${b.delay}s`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function FinalCTA({ active }) {
   return (
     <section className="overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="mx-auto grid max-w-[1400px] md:grid-cols-[1.05fr_1fr]">
-        {/* Left: desk photo, fades into the black on the right (and bottom on mobile) */}
-        <div className="relative md:min-h-[640px]">
-          <img
-            src={FINAL_IMG}
-            alt="Voice Control book, video lesson on a laptop and Rina Pro on a phone, with a notebook reading I speak with clarity and confidence"
-            className="block h-auto w-full object-cover [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] md:absolute md:inset-0 md:h-full md:object-left md:[mask-image:linear-gradient(to_right,#000_72%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_right,#000_72%,transparent_100%)]"
-            loading="lazy"
-            draggable="false"
-          />
-        </div>
+        {/* Left: desk photo (fades into the black) + animated laptop waveform */}
+        <FinalImage />
 
         {/* Right: copy */}
         <div className="flex flex-col justify-center px-5 pb-24 text-center sm:px-8 md:py-32 md:pl-4 md:pr-12 lg:pr-20">
