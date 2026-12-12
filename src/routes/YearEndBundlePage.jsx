@@ -3,7 +3,7 @@ import YearEndNav from "./YearEndNav";
 import YearEndFooter from "./YearEndFooter";
 
 
-const BUNDLE_URL = "https://buy.stripe.com/test_cNi8wO0yH23n7HMbZ6gIo07"; 
+const BUNDLE_URL = "https://buy.stripe.com/test_9B63cu5T17nHgei5AIgIo08"; 
 const PREVIEW_URL = "https://www.sevilvelsha.com/voice-control-pdf"; 
 
 const YANDEX_METRICA_ID = "114986947";
